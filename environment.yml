@@ -1,0 +1,34 @@
+name: helens-kitchen
+channels:
+  - conda-forge
+  - pytorch
+  - nvidia
+  - rdkit
+dependencies:
+  - python=3.10
+  - pip
+  - rdkit>=2023.9
+  - numpy<2
+  - pandas
+  - scipy
+  - scikit-learn
+  - tqdm
+  - pyyaml
+  - tomli
+  - tomli-w
+  - watchdog
+  - pytorch=2.2.*
+  - pytorch-cuda=11.8
+  - cudatoolkit=11.8
+  - tensorboard
+  - matplotlib
+  - seaborn
+  - jupyterlab
+  - pip:
+      - reinvent4>=4.4
+      - deepchem>=2.8.0
+      - dockstream>=1.0
+      - py3Dmol
+      - mordred
+      - pyTDC
+      - chembl_webresource_client

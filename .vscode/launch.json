@@ -1,0 +1,53 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Pipeline: full run",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/pipeline/run.py",
+      "args": ["${input:projectId}"],
+      "console": "integratedTerminal",
+      "justMyCode": false
+    },
+    {
+      "name": "Stage: standardize",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "pipeline.stages.standardize",
+      "args": ["${input:projectId}"],
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Stage: deepchem_train",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "pipeline.stages.deepchem_train",
+      "args": ["${input:projectId}"],
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Stage: reinvent_rl",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "pipeline.stages.reinvent_rl",
+      "args": ["${input:projectId}"],
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Stage: dock",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "pipeline.stages.dock",
+      "args": ["${input:projectId}"],
+      "console": "integratedTerminal"
+    }
+  ],
+  "inputs": [
+    {
+      "id": "projectId",
+      "type": "promptString",
+      "description": "Project ID"
+    }
+  ]
+}

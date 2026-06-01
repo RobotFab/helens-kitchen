@@ -1,0 +1,94 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "hk: full pipeline",
+      "type": "shell",
+      "command": "python pipeline/run.py ${input:projectId}",
+      "group": { "kind": "build", "isDefault": true },
+      "presentation": { "panel": "dedicated", "clear": true }
+    },
+    {
+      "label": "hk: standardize ligand library",
+      "type": "shell",
+      "command": "python -m pipeline.stages.standardize ${input:projectId}"
+    },
+    {
+      "label": "hk: train DeepChem predictors",
+      "type": "shell",
+      "command": "python -m pipeline.stages.deepchem_train ${input:projectId}"
+    },
+    {
+      "label": "hk: REINVENT4 transfer learning",
+      "type": "shell",
+      "command": "python -m pipeline.stages.reinvent_tl ${input:projectId}"
+    },
+    {
+      "label": "hk: REINVENT4 RL",
+      "type": "shell",
+      "command": "python -m pipeline.stages.reinvent_rl ${input:projectId}"
+    },
+    {
+      "label": "hk: dock top-k (Glide)",
+      "type": "shell",
+      "command": "python -m pipeline.stages.dock ${input:projectId}"
+    },
+    {
+      "label": "hk: MM-GBSA refine",
+      "type": "shell",
+      "command": "python -m pipeline.stages.mmgbsa ${input:projectId}"
+    },
+    {
+      "label": "hk: IFD",
+      "type": "shell",
+      "command": "python -m pipeline.stages.ifd ${input:projectId}"
+    },
+    {
+      "label": "hk: FEP+",
+      "type": "shell",
+      "command": "python -m pipeline.stages.fep ${input:projectId}"
+    },
+    {
+      "label": "hk: retrain predictors (active learning)",
+      "type": "shell",
+      "command": "python -m pipeline.stages.retrain ${input:projectId}"
+    },
+    {
+      "label": "hk: export candidates",
+      "type": "shell",
+      "command": "python -m pipeline.stages.export ${input:projectId}"
+    },
+    {
+      "label": "hk: split .txt bundle into files",
+      "type": "shell",
+      "command": "python pipeline/splitter.py ${input:txtFile}",
+      "presentation": { "reveal": "always" }
+    },
+    {
+      "label": "hk: watch configs/ for new bundles",
+      "type": "shell",
+      "command": "python pipeline/watch.py",
+      "isBackground": true,
+      "presentation": { "panel": "dedicated" }
+    },
+    {
+      "label": "hk: serve applet (localhost:8765)",
+      "type": "shell",
+      "command": "cd applet && python -m http.server 8765",
+      "isBackground": true,
+      "presentation": { "panel": "dedicated", "reveal": "silent" }
+    }
+  ],
+  "inputs": [
+    {
+      "id": "projectId",
+      "type": "promptString",
+      "description": "Project ID (folder name under configs/, e.g. 'p_abc1234')"
+    },
+    {
+      "id": "txtFile",
+      "type": "promptString",
+      "description": "Path to the .txt bundle to split"
+    }
+  ]
+}

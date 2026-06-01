@@ -1,0 +1,38 @@
+{
+  "python.defaultInterpreterPath": "${env:CONDA_PREFIX}/bin/python",
+  "python.analysis.typeCheckingMode": "basic",
+  "python.analysis.autoImportCompletions": true,
+  "python.terminal.activateEnvironment": true,
+  "[python]": {
+    "editor.formatOnSave": true,
+    "editor.defaultFormatter": "ms-python.black-formatter",
+    "editor.rulers": [88, 100]
+  },
+  "[toml]": {
+    "editor.defaultFormatter": "tamasfe.even-better-toml"
+  },
+  "[yaml]": {
+    "editor.defaultFormatter": "redhat.vscode-yaml"
+  },
+  "files.exclude": {
+    "**/__pycache__": true,
+    "**/.pytest_cache": true,
+    "**/*.pyc": true
+  },
+  "files.watcherExclude": {
+    "**/tb_logs/**": true,
+    "**/data/**/*.sdf": true,
+    "**/data/**/*.maegz": true,
+    "**/results/**": true
+  },
+  "yaml.schemas": {
+    "https://json.schemastore.org/dockstream.json": "configs/*/dockstream.yaml"
+  },
+  "editor.tabSize": 4,
+  "terminal.integrated.env.linux": {
+    "HK_ROOT": "${workspaceFolder}"
+  },
+  "terminal.integrated.env.osx": {
+    "HK_ROOT": "${workspaceFolder}"
+  }
+}

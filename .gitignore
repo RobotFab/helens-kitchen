@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual envs
+.venv/
+venv/
+.env
+
+# Data & models — never commit
+data/*/
+results/*/
+models/*/
+configs/*/
+tb_logs/
+!data/.gitkeep
+!results/.gitkeep
+!models/.gitkeep
+!configs/.gitkeep
+
+# Schrödinger scratch
+*.maegz
+*.mae.gz
+*.sdf.gz
+
+# OS
+.DS_Store
+Thumbs.db
+*.swp
+
+# VS Code (keep config but ignore workspace state)
+.vscode/.ropeproject
+*.code-workspace
